@@ -1,0 +1,9 @@
+# 构建镜像时忽略的内容，减小镜像体积
+news.csv
+sample_100.csv
+screenshots/
+docs/
+*.zip
+*.pyc
+__pycache__/
+.git/

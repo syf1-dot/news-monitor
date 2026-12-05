@@ -1,0 +1,9 @@
+# 推送到 GitHub 时忽略的内容，避免仓库体积过大、泄露本地产物
+news.csv
+sample_100.csv
+screenshots/
+docs/
+*.zip
+*.pyc
+__pycache__/
+*.fuse*

@@ -1,0 +1,9 @@
+flask
+pyecharts
+gunicorn
+pandas
+jieba
+snownlp
+requests
+beautifulsoup4
+feedparser

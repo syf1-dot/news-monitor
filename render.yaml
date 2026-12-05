@@ -1,0 +1,14 @@
+# Render 蓝图配置：在 Render 控制台选择“Blueprint”并指定仓库后，
+# 会按下述配置自动创建服务，无需手动填写各项参数。
+services:
+  - type: web
+    name: news-monitor
+    runtime: docker            # 使用仓库根目录的 Dockerfile 构建
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free                 # 免费实例，15 分钟无访问会休眠
+    healthCheckPath: /
+    envVars:
+      # Render 会把该环境变量自动转为 Docker 构建参数，云端构建时使用官方源
+      - key: PIP_INDEX
+        value: https://pypi.org/simple
