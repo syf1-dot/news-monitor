@@ -10,9 +10,9 @@ ENV PYTHONUNBUFFERED=1 \
 
 # 先复制依赖清单并安装，利用 Docker 层缓存（改代码不用重装依赖）
 # PIP_INDEX 可在构建时覆盖：docker build --build-arg PIP_INDEX=https://pypi.org/simple .
-ARG PIP_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
+ARG PIP_INDEX=https://mirrors.cloud.tencent.com/pypi/simple
 COPY requirements.txt .
-RUN pip install -i ${PIP_INDEX} -r requirements.txt
+RUN pip config set global.trusted-host mirrors.cloud.tencent.com && pip install -i ${PIP_INDEX} -r requirements.txt
 
 # 再复制项目代码与数据
 COPY . .
